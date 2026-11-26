@@ -91,10 +91,10 @@ describe('buffetService', () => {
       // 2026-10-23 is a Friday, 2026-10-26 a Monday.
       const status = computeBuffetStatus({ config: null, now: chicago('2026-10-23T19:00:00') })
       expect(status.currentPrice).toBe(2499)
-      expect(status.meals.map((m) => m.priceCents)).toEqual([999, 2499, 2499])
+      expect(status.meals.map((m) => m.priceCents)).toEqual([1399, 2499, 2499])
       expect(status.meals.every((m) => !m.isSpecial)).toBe(true)
       const monday = computeBuffetStatus({ config: null, now: chicago('2026-10-26T19:00:00') })
-      expect(monday.meals.map((m) => m.priceCents)).toEqual([999, 2499, 2499])
+      expect(monday.meals.map((m) => m.priceCents)).toEqual([1399, 2499, 2499])
     })
 
     it('is open on Sundays', () => {

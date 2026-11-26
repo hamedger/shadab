@@ -43,8 +43,8 @@ export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
     start: '07:00',
     end: '13:00',
     reservationsUntil: '10:00',
-    regularPriceCents: 999,
-    grandOpeningPriceCents: 999,
+    regularPriceCents: 1399,
+    grandOpeningPriceCents: 1399,
   },
   lunch: {
     label: 'Lunch',
