@@ -72,8 +72,8 @@ export default function BuffetScreen() {
         title="The Buffet"
         subtitle={
           isOpen24HoursOn()
-            ? 'Breakfast buffet 7 AM–1 PM and dinner buffet 6:30 PM–1 AM every day — lunch buffet coming soon. Open 24 hours for dine-in. Order online for pickup or delivery.'
-            : `Breakfast buffet 7 AM–1 PM and dinner buffet 6:30 PM–1 AM every day — lunch buffet coming soon. 24-hour service starts ${BREAKFAST_AND_24_HOURS_START_LABEL}. Order online for pickup or delivery.`
+            ? 'Breakfast buffet 7 AM–1 PM and dinner buffet 6:30 PM–12 AM every day — lunch buffet coming soon. Open 24 hours for dine-in. Order online for pickup or delivery.'
+            : `Breakfast buffet 7 AM–1 PM and dinner buffet 6:30 PM–12 AM every day — lunch buffet coming soon. 24-hour service starts ${BREAKFAST_AND_24_HOURS_START_LABEL}. Order online for pickup or delivery.`
         }
       />
 

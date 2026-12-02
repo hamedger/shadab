@@ -40,11 +40,12 @@ describe('buffetService', () => {
   })
 
   describe('findCurrentMeal', () => {
-    it('runs dinner 6:30 PM until 1 AM', () => {
+    it('runs dinner 6:30 PM until midnight', () => {
       expect(findCurrentMeal('2026-10-16', 18 * 60 + 29)).toBeNull()
       expect(findCurrentMeal('2026-10-16', 18 * 60 + 30)).toEqual({ meal: 'dinner', serviceDate: '2026-10-16' })
-      expect(findCurrentMeal('2026-10-17', 30)).toEqual({ meal: 'dinner', serviceDate: '2026-10-16' })
-      expect(findCurrentMeal('2026-10-17', 60)).toBeNull()
+      expect(findCurrentMeal('2026-10-16', 23 * 60 + 59)).toEqual({ meal: 'dinner', serviceDate: '2026-10-16' })
+      expect(findCurrentMeal('2026-10-17', 0)).toBeNull()
+      expect(findCurrentMeal('2026-10-17', 30)).toBeNull()
     })
 
     it('serves breakfast 7 AM until 1 PM', () => {
@@ -80,11 +81,11 @@ describe('buffetService', () => {
       })
     })
 
-    it('keeps the promo price through the last promo dinner, then closes at 1 AM', () => {
-      const status = computeBuffetStatus({ config: null, now: chicago('2026-10-23T00:30:00') })
+    it('keeps the promo price through the last promo dinner, then closes at midnight', () => {
+      const status = computeBuffetStatus({ config: null, now: chicago('2026-10-22T23:30:00') })
       expect(status.currentSession).toBe('dinner')
       expect(status.currentPrice).toBe(1999)
-      expect(computeBuffetStatus({ config: null, now: chicago('2026-10-23T01:30:00') }).isOpen).toBe(false)
+      expect(computeBuffetStatus({ config: null, now: chicago('2026-10-23T00:30:00') }).isOpen).toBe(false)
     })
 
     it('switches to regular prices after grand opening week', () => {
@@ -168,7 +169,7 @@ describe('buffetService', () => {
       expect(lunch[lunch.length - 1]).toBe('4:30 PM')
       expect(getReservationSlots('breakfast').slice(-1)[0]).toBe('10:00 AM')
       expect(getWalkInNote('breakfast')).toBe('Reservations until 10 AM · 10 AM–1 PM first come, first served')
-      expect(getWalkInNote('dinner')).toBe('Reservations until 9 PM · 9 PM–1 AM first come, first served')
+      expect(getWalkInNote('dinner')).toBe('Reservations until 9 PM · 9 PM–12 AM first come, first served')
     })
 
     it('converts seatings to Chicago time across the DST change', () => {

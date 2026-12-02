@@ -35,7 +35,7 @@ export const WEEKEND_BUFFET_DAYS = [5, 6, 0]
 
 export const BUFFET_COMING_SOON_MESSAGE = 'Lunch buffet coming soon — reserve breakfast or dinner'
 
-/** Breakfast 7 AM–1 PM and dinner 6:30 PM–1 AM every day, Sunday included; lunch buffet coming soon.
+/** Breakfast 7 AM–1 PM and dinner 6:30 PM–12 AM every day, Sunday included; lunch buffet coming soon.
  * Reservations: breakfast until 10 AM, dinner until 9 PM — after that, first come, first served. */
 export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
   breakfast: {
@@ -56,9 +56,9 @@ export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
   },
   dinner: {
     label: 'Dinner',
-    // Runs past midnight, closing at 1 AM.
+    // Closes at midnight (12 AM).
     start: '18:30',
-    end: '01:00',
+    end: '00:00',
     reservationsUntil: '21:00',
     regularPriceCents: 2499,
     grandOpeningPriceCents: 1999,
