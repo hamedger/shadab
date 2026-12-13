@@ -9,9 +9,9 @@
 
 export const RESTAURANT_TIMEZONE = 'America/Chicago'
 
-export type BuffetMeal = 'breakfast' | 'lunch' | 'dinner'
+export type BuffetMeal = 'breakfast' | 'brunch' | 'lunch' | 'dinner'
 
-export const BUFFET_MEAL_ORDER: BuffetMeal[] = ['breakfast', 'lunch', 'dinner']
+export const BUFFET_MEAL_ORDER: BuffetMeal[] = ['breakfast', 'brunch', 'lunch', 'dinner']
 
 export interface BuffetMealConfig {
   label: string
@@ -21,6 +21,10 @@ export interface BuffetMealConfig {
   end: string
   /** Not served yet: shown as "coming soon" with no hours or price, and not bookable. */
   comingSoon?: boolean
+  /** No longer served: hidden everywhere and not bookable. Kept so older reservations still read. */
+  discontinued?: boolean
+  /** Days it runs (0=Sun … 6=Sat), with a label for them. Every day when unset. */
+  days?: { days: number[]; label: string }
   /** Last online seating (24h HH:mm). After it, until close, the buffet is first come, first served. */
   reservationsUntil?: string
   /** Every day — or Mon–Thu only when `weekend` is set. */
@@ -33,18 +37,28 @@ export interface BuffetMealConfig {
 /** Fri, Sat, Sun (0=Sun … 6=Sat) — days a meal with `weekend` prices uses them. */
 export const WEEKEND_BUFFET_DAYS = [5, 6, 0]
 
-export const BUFFET_COMING_SOON_MESSAGE = 'Lunch buffet coming soon — reserve breakfast or dinner'
+export const BUFFET_COMING_SOON_MESSAGE = 'Lunch buffet coming soon — reserve brunch or dinner'
 
-/** Breakfast 7 AM–1 PM and dinner 6:30 PM–12 AM every day, Sunday included; lunch buffet coming soon.
- * Reservations: breakfast until 10 AM, dinner until 9 PM — after that, first come, first served. */
+/** Brunch 10 AM–3 PM Fri, Sat & Sun; dinner 6:30 PM–12 AM every day; lunch buffet coming soon.
+ * The daily breakfast buffet has ended. Reservations: dinner until 9 PM — after that, first come,
+ * first served; brunch is bookable until its last seating. */
 export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
   breakfast: {
     label: 'Breakfast',
     start: '07:00',
     end: '13:00',
+    discontinued: true,
     reservationsUntil: '10:00',
     regularPriceCents: 1399,
     grandOpeningPriceCents: 1399,
+  },
+  brunch: {
+    label: 'Brunch',
+    start: '10:00',
+    end: '15:00',
+    days: { days: [5, 6, 0], label: 'Fri, Sat & Sun' },
+    regularPriceCents: 1699,
+    grandOpeningPriceCents: 1699,
   },
   lunch: {
     label: 'Lunch',
@@ -65,19 +79,30 @@ export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
   },
 }
 
+/** Not shown to guests or in Admin → Buffet (discontinued meals). */
+export function isMealListed(meal: BuffetMeal): boolean {
+  return !BUFFET_MEALS[meal].discontinued
+}
+
+/** Meals shown on the site, in service order (no discontinued ones). */
+export const LISTED_MEALS: BuffetMeal[] = BUFFET_MEAL_ORDER.filter(isMealListed)
+
 /**
  * Whether a meal is switched on in Admin → Buffet (the `mealServing` map on the buffet doc).
- * Coming-soon meals are always off; a missing switch means on.
+ * Coming-soon and discontinued meals are always off; a missing switch means on.
  */
 export function isMealSwitchedOn(
   mealServing: Partial<Record<BuffetMeal, boolean>> | null | undefined,
   meal: BuffetMeal,
 ): boolean {
-  return !BUFFET_MEALS[meal].comingSoon && mealServing?.[meal] !== false
+  const config = BUFFET_MEALS[meal]
+  return !config.comingSoon && !config.discontinued && mealServing?.[meal] !== false
 }
 
-/** Meals guests can book online (breakfast and dinner; not the coming-soon lunch). */
-export const RESERVABLE_MEALS: BuffetMeal[] = BUFFET_MEAL_ORDER.filter((meal) => !BUFFET_MEALS[meal].comingSoon)
+/** Meals guests can book online (brunch and dinner; not the coming-soon lunch or ended breakfast). */
+export const RESERVABLE_MEALS: BuffetMeal[] = BUFFET_MEAL_ORDER.filter(
+  (meal) => !BUFFET_MEALS[meal].comingSoon && !BUFFET_MEALS[meal].discontinued,
+)
 
 export function isMealReservable(meal: BuffetMeal): boolean {
   return RESERVABLE_MEALS.includes(meal)
@@ -143,15 +168,28 @@ export function hasGrandOpeningEnded(dateString: string): boolean {
   return dateString > GRAND_OPENING_END
 }
 
-/** False before opening day, for meals before the first one on opening day, for breakfast before it starts, and coming-soon meals. */
+/** False before opening day, for meals before the first one on opening day, for breakfast before it starts,
+ * coming-soon and discontinued meals, and on days a meal doesn't run (brunch is Fri–Sun only). */
 export function isMealServedOn(dateString: string, meal: BuffetMeal): boolean {
   if (dateString < GRAND_OPENING_START) return false
-  if (BUFFET_MEALS[meal].comingSoon) return false
+  const config = BUFFET_MEALS[meal]
+  if (config.comingSoon || config.discontinued) return false
+  if (config.days && !config.days.days.includes(getDayOfWeek(dateString))) return false
   if (meal === 'breakfast' && dateString < BREAKFAST_START_DATE) return false
   if (dateString === GRAND_OPENING_START) {
     return BUFFET_MEAL_ORDER.indexOf(meal) >= BUFFET_MEAL_ORDER.indexOf(OPENING_DAY_FIRST_MEAL)
   }
   return true
+}
+
+/** Why a meal can't be booked on a date (call only when `isMealServedOn` is false). */
+export function getMealNotServedMessage(dateString: string, meal: BuffetMeal): string {
+  const config = BUFFET_MEALS[meal]
+  if (config.days && !config.days.days.includes(getDayOfWeek(dateString))) {
+    return `${config.label} buffet is served ${config.days.label} only — pick another meal or date`
+  }
+  const first = BUFFET_MEALS[OPENING_DAY_FIRST_MEAL]
+  return `${config.label} isn't served that day — opening day starts with ${first.label.toLowerCase()} at ${formatMinutesLabel(parseHHmm(first.start))}`
 }
 
 /** 0=Sun … 6=Sat for a YYYY-MM-DD date. */

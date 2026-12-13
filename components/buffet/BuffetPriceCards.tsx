@@ -7,6 +7,7 @@ import { colors, spacing, borderRadius, fonts } from '../../constants/theme'
 
 const MEAL_ICONS: Record<BuffetMeal, keyof typeof Ionicons.glyphMap> = {
   breakfast: 'sunny-outline',
+  brunch: 'sunny-outline',
   lunch: 'restaurant-outline',
   dinner: 'wine-outline',
 }
@@ -21,7 +22,7 @@ interface BuffetPriceCardsProps {
   currentMeal?: BuffetMeal | null
 }
 
-/** Breakfast / lunch / dinner cards with hours, price, and crossed-out regular price during specials. */
+/** Brunch / lunch / dinner cards with hours, price, and crossed-out regular price during specials. */
 export function BuffetPriceCards({ meals, currentMeal }: BuffetPriceCardsProps) {
   return (
     <View style={styles.row}>

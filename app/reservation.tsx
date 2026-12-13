@@ -6,8 +6,6 @@ import { Input } from '../components/ui/Input'
 import { Button } from '../components/ui/Button'
 import { ReservationDatePicker } from '../components/reservation/ReservationDatePicker'
 import {
-  BREAKFAST_AND_24_HOURS_START_LABEL,
-  BREAKFAST_START_DATE,
   getReservationBlockFullMessage,
   getReservationBlockId,
   getReservationSeatsLeft,
@@ -51,7 +49,7 @@ import {
   getChildBuffetPriceCents,
   getRestaurantNow,
   getWalkInNote,
-  OPENING_DAY_FIRST_MEAL,
+  getMealNotServedMessage,
 } from '../constants/buffetSchedule'
 import { RESTAURANT_PHONE } from '../constants/config'
 import { formatPhoneDisplay } from '../lib/locationUtils'
@@ -343,9 +341,7 @@ export default function ReservationScreen() {
           ) : null}
           {mealUnavailable ? (
             <Text style={styles.inlineError}>
-              {meal === 'breakfast' && date < BREAKFAST_START_DATE
-                ? `Breakfast buffet starts ${BREAKFAST_AND_24_HOURS_START_LABEL} — pick another meal or a later date.`
-                : `Opening day (${GRAND_OPENING_START}) starts with ${OPENING_DAY_FIRST_MEAL} at ${formatBuffetTime(BUFFET_MEALS[OPENING_DAY_FIRST_MEAL].start)} — pick a later meal or another date.`}
+              {getMealNotServedMessage(date, meal as BuffetMeal)}.
             </Text>
           ) : null}
 
@@ -390,7 +386,7 @@ export default function ReservationScreen() {
               ) : null}
             </View>
           ) : (
-            <Text style={[styles.helper, { marginBottom: spacing.md }]}>Choose breakfast (reservations 7–10 AM) or dinner (reservations 6:30–9 PM) first. Lunch buffet coming soon.</Text>
+            <Text style={[styles.helper, { marginBottom: spacing.md }]}>Choose brunch (Fri, Sat & Sun, 10 AM–3 PM) or dinner (reservations 6:30–9 PM, every day) first. Lunch buffet coming soon.</Text>
           )}
           {selectedTimeTooSmall ? (
             <Text style={styles.inlineError}>{getReservationBlockFullMessage(selectedSeatsLeft ?? 0)}.</Text>

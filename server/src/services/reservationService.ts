@@ -16,6 +16,7 @@ import {
   getRestaurantNow,
   GRAND_OPENING_START,
   isMealServedOn,
+  getMealNotServedMessage,
   BUFFET_COMING_SOON_MESSAGE,
   RESERVABLE_MEALS,
   hasReservationNotice,
@@ -80,7 +81,7 @@ export async function createPendingReservation(
   if (!DATE_RE.test(input.date)) throw new Error('Date must be YYYY-MM-DD')
   // Bookable meals come from the schedule (coming-soon meals excluded); never hard-code meal names.
   if (BUFFET_MEALS[input.meal as BuffetMeal]?.comingSoon) throw new Error(BUFFET_COMING_SOON_MESSAGE)
-  if (!RESERVABLE_MEALS.includes(input.meal as BuffetMeal)) throw new Error('Meal is required (breakfast or dinner)')
+  if (!RESERVABLE_MEALS.includes(input.meal as BuffetMeal)) throw new Error('Meal is required (brunch or dinner)')
   const meal = input.meal as BuffetMeal
   if (!getReservationSlots(meal).includes(input.time.trim())) {
     throw new Error('Time is required and must be a seating time for the selected meal')
@@ -104,7 +105,7 @@ export async function createPendingReservation(
     throw new Error(`Book up to ${MAX_ADVANCE_DAYS} days in advance`)
   }
   if (!isMealServedOn(input.date, meal)) {
-    throw new Error(`Date unavailable: ${BUFFET_MEALS[meal].label} is not served on ${input.date}`)
+    throw new Error(`Date unavailable: ${getMealNotServedMessage(input.date, meal)}`)
   }
   const startsAtMs = getReservationStartMs(input.date, meal, input.time.trim())
   if (startsAtMs === null || startsAtMs <= Date.now()) throw new Error('Date and time have already passed')

@@ -13,9 +13,8 @@ import {
   isMealServedOn,
   isMealSwitchedOn,
   isWeekendBuffetDay,
+  LISTED_MEALS,
   OPENING_DAY_FIRST_MEAL,
-  BREAKFAST_AND_24_HOURS_START_LABEL,
-  BREAKFAST_START_DATE,
 } from '../../constants/buffetSchedule'
 import { BuffetConfig, BuffetDish, BuffetMealStatus, BuffetStatus } from '../../types/buffet'
 
@@ -43,11 +42,11 @@ function formatCents(cents: number): string {
 export function getMealStatusesForDate(dateString: string): BuffetMealStatus[] {
   const weekend = isWeekendBuffetDay(dateString)
   const promo = isGrandOpeningWindow(dateString)
-  return BUFFET_MEAL_ORDER.map((meal) => {
+  return LISTED_MEALS.map((meal) => {
     const config = BUFFET_MEALS[meal]
     const priceCents = getBuffetMealPriceCents(dateString, meal)
     const regularPriceCents = getBuffetMealRegularPriceCents(dateString, meal)
-    let daysLabel = 'Every day'
+    let daysLabel = config.days?.label ?? 'Every day'
     let otherDaysPriceLabel: string | null = null
     if (config.weekend) {
       // Served every day; only the price changes between Mon–Thu and Fri–Sun.
@@ -60,10 +59,7 @@ export function getMealStatusesForDate(dateString: string): BuffetMealStatus[] {
       label: config.label,
       hoursLabel: formatMealHours(meal),
       comingSoon: Boolean(config.comingSoon),
-      startsOnLabel:
-        meal === 'breakfast' && getRestaurantNow().dateString < BREAKFAST_START_DATE
-          ? `Starts ${BREAKFAST_AND_24_HOURS_START_LABEL}`
-          : null,
+      startsOnLabel: null,
       priceCents,
       regularPriceCents,
       daysLabel,
@@ -126,7 +122,7 @@ export interface ComputeBuffetStatusOptions {
   now: Date
 }
 
-/** Breakfast 7 AM–1 PM and dinner 6:30 PM–12 AM daily (unless switched off in Admin → Buffet); lunch coming soon (America/Chicago). */
+/** Brunch 10 AM–3 PM Fri–Sun and dinner 6:30 PM–12 AM daily (unless switched off in Admin → Buffet); lunch coming soon (America/Chicago). */
 export function computeBuffetStatus({
   config,
   now,
@@ -169,7 +165,7 @@ export function computeBuffetStatus({
     countdownMinutes,
     todaysDishes: config?.todaysDishes ?? [],
     specialNote: config?.specialNote ?? '',
-    mealMenus: BUFFET_MEAL_ORDER.filter(
+    mealMenus: LISTED_MEALS.filter(
       (meal) => isSwitchedOn(meal) && config?.mealMenus?.[meal]?.text?.trim(),
     ).map((meal) => ({
       meal,

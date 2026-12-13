@@ -39,7 +39,7 @@ async function sendSms(to: string, body: string): Promise<string> {
   return payload.sid
 }
 
-const MEAL_LABELS: Record<string, string> = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' }
+const MEAL_LABELS: Record<string, string> = { breakfast: 'Breakfast', brunch: 'Brunch', lunch: 'Lunch', dinner: 'Dinner' }
 
 /** "Fri Nov 6" — no commas, to keep the text inside one 160-character SMS segment. */
 function formatDate(dateString: string): string {

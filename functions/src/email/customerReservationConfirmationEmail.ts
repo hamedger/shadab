@@ -8,6 +8,7 @@ const RESTAURANT_WEBSITE = 'https://shadab.io'
 
 const MEAL_LABELS: Record<string, string> = {
   breakfast: 'Breakfast Buffet',
+  brunch: 'Brunch Buffet',
   lunch: 'Lunch Buffet',
   dinner: 'Dinner Buffet',
 }

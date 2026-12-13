@@ -22,6 +22,8 @@ import { DEFAULT_LOCATION_ID } from '../../constants/config'
 import { formatMealHours, isBuffetDishNeedsRefill } from '../../lib/services/buffetService'
 import {
   BUFFET_MEAL_ORDER,
+  LISTED_MEALS,
+  isMealListed,
   BUFFET_MEALS,
   BuffetMeal,
   RESTAURANT_TIMEZONE,
@@ -34,7 +36,7 @@ import { useAdminLocationStore } from '../../store/adminLocationStore'
 type RefillFilter = 'all' | 'red' | 'green'
 type PerMeal<T> = Record<BuffetMeal, T>
 
-const perMeal = <T,>(value: T): PerMeal<T> => ({ breakfast: value, lunch: value, dinner: value })
+const perMeal = <T,>(value: T): PerMeal<T> => ({ breakfast: value, brunch: value, lunch: value, dinner: value })
 
 const updatedFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: RESTAURANT_TIMEZONE,
@@ -47,6 +49,7 @@ const updatedFormatter = new Intl.DateTimeFormat('en-US', {
 
 const MENU_PLACEHOLDER: PerMeal<string> = {
   breakfast: 'BREAKFAST:\nHalwa Puri\nChana Masala\nOmelette\n\nDRINKS:\nChai',
+  brunch: 'BRUNCH:\nHalwa Puri\nChana Masala\nOmelette\n\nDRINKS:\nChai',
   lunch: 'Lunch buffet menu…',
   dinner: 'CHICKEN:\nChicken 65\nAchari Chicken\n\nDESSERTS:\nMango Malai',
 }
@@ -123,12 +126,12 @@ export default function AdminBuffetScreen() {
     .filter((d) => (statusFilter === 'all' ? true : statusFilter === 'red' ? isBuffetDishNeedsRefill(d) : !isBuffetDishNeedsRefill(d)))
     .filter((d) => !query || d.name.toLowerCase().includes(query))
   const groups = [
-    ...BUFFET_MEAL_ORDER.map((meal) => ({
+    ...LISTED_MEALS.map((meal) => ({
       key: meal,
       title: `${BUFFET_MEALS[meal].label} Buffet`,
       dishes: rows.filter((d) => d.meal === meal),
     })),
-    { key: 'other', title: 'Other (before per-meal menus)', dishes: rows.filter((d) => !d.meal) },
+    { key: 'other', title: 'Other (before per-meal menus)', dishes: rows.filter((d) => !d.meal || !isMealListed(d.meal)) },
   ].filter((g) => g.dishes.length > 0)
 
   const onChangeMenu = (meal: BuffetMeal, text: string) => {
@@ -248,7 +251,7 @@ export default function AdminBuffetScreen() {
           Serving on = guests can reserve that buffet online and its menu shows on the website.
         </Text>
 
-        {BUFFET_MEAL_ORDER.map((meal) => {
+        {LISTED_MEALS.map((meal) => {
           const comingSoon = Boolean(BUFFET_MEALS[meal].comingSoon)
           const on = isMealSwitchedOn(config?.mealServing, meal)
           const saved = config?.mealMenus?.[meal]

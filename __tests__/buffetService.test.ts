@@ -48,10 +48,13 @@ describe('buffetService', () => {
       expect(findCurrentMeal('2026-10-17', 30)).toBeNull()
     })
 
-    it('serves breakfast 7 AM until 1 PM', () => {
-      expect(findCurrentMeal('2026-10-21', 8 * 60)).toEqual({ meal: 'breakfast', serviceDate: '2026-10-21' })
-      expect(findCurrentMeal('2026-10-21', 12 * 60 + 59)).toEqual({ meal: 'breakfast', serviceDate: '2026-10-21' })
-      expect(findCurrentMeal('2026-10-21', 13 * 60)).toBeNull()
+    it('serves brunch 10 AM until 3 PM on Fri, Sat & Sun only; no more breakfast', () => {
+      // 2026-10-23 is a Friday, 2026-10-21 a Wednesday.
+      expect(findCurrentMeal('2026-10-23', 10 * 60)).toEqual({ meal: 'brunch', serviceDate: '2026-10-23' })
+      expect(findCurrentMeal('2026-10-23', 14 * 60 + 59)).toEqual({ meal: 'brunch', serviceDate: '2026-10-23' })
+      expect(findCurrentMeal('2026-10-23', 15 * 60)).toBeNull()
+      expect(findCurrentMeal('2026-10-23', 8 * 60)).toBeNull()
+      expect(findCurrentMeal('2026-10-21', 11 * 60)).toBeNull()
     })
   })
 
@@ -68,12 +71,12 @@ describe('buffetService', () => {
       expect(findCurrentMeal('2026-10-16', 19 * 60)).toEqual({ meal: 'dinner', serviceDate: '2026-10-16' })
     })
 
-    it('serves breakfast mornings and dinner at grand opening prices; lunch is coming soon', () => {
-      expect(computeBuffetStatus({ config: null, now: chicago('2026-10-21T08:00:00') })).toMatchObject({
+    it('serves weekend brunch and dinner at grand opening prices; lunch is coming soon', () => {
+      expect(computeBuffetStatus({ config: null, now: chicago('2026-10-18T11:00:00') })).toMatchObject({
         isOpen: true,
-        currentSession: 'breakfast',
+        currentSession: 'brunch',
       })
-      const afternoon = computeBuffetStatus({ config: null, now: chicago('2026-10-18T14:00:00') })
+      const afternoon = computeBuffetStatus({ config: null, now: chicago('2026-10-18T15:00:00') })
       expect(afternoon).toMatchObject({ isOpen: false, nextSessionLabel: 'Dinner opens at 6:30 PM' })
       expect(computeBuffetStatus({ config: null, now: chicago('2026-10-18T19:00:00') })).toMatchObject({
         currentSession: 'dinner',
@@ -92,10 +95,10 @@ describe('buffetService', () => {
       // 2026-10-23 is a Friday, 2026-10-26 a Monday.
       const status = computeBuffetStatus({ config: null, now: chicago('2026-10-23T19:00:00') })
       expect(status.currentPrice).toBe(2499)
-      expect(status.meals.map((m) => m.priceCents)).toEqual([1399, 2499, 2499])
+      expect(status.meals.map((m) => m.priceCents)).toEqual([1699, 2499, 2499])
       expect(status.meals.every((m) => !m.isSpecial)).toBe(true)
       const monday = computeBuffetStatus({ config: null, now: chicago('2026-10-26T19:00:00') })
-      expect(monday.meals.map((m) => m.priceCents)).toEqual([1399, 2499, 2499])
+      expect(monday.meals.map((m) => m.priceCents)).toEqual([1699, 2499, 2499])
     })
 
     it('is open on Sundays', () => {
@@ -167,8 +170,9 @@ describe('buffetService', () => {
       const lunch = getReservationSlots('lunch')
       expect(lunch[0]).toBe('2:00 PM')
       expect(lunch[lunch.length - 1]).toBe('4:30 PM')
-      expect(getReservationSlots('breakfast').slice(-1)[0]).toBe('10:00 AM')
-      expect(getWalkInNote('breakfast')).toBe('Reservations until 10 AM · 10 AM–1 PM first come, first served')
+      expect(getReservationSlots('brunch')[0]).toBe('10:00 AM')
+      expect(getReservationSlots('brunch').slice(-1)[0]).toBe('2:30 PM')
+      expect(getWalkInNote('brunch')).toBeNull()
       expect(getWalkInNote('dinner')).toBe('Reservations until 9 PM · 9 PM–12 AM first come, first served')
     })
 

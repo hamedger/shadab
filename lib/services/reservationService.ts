@@ -1,8 +1,6 @@
 import {
   BuffetMeal,
   BUFFET_MEALS,
-  formatMinutesLabel,
-  getMealWindowMinutes,
   getReservationSlots,
   hasReservationNotice,
   RESERVATION_MIN_NOTICE_LABEL,
@@ -11,9 +9,7 @@ import {
   addDaysToDateString,
   GRAND_OPENING_START,
   isMealServedOn,
-  OPENING_DAY_FIRST_MEAL,
-  BREAKFAST_AND_24_HOURS_START_LABEL,
-  BREAKFAST_START_DATE,
+  getMealNotServedMessage,
   isMealReservable,
   BUFFET_COMING_SOON_MESSAGE,
 } from '../../constants/buffetSchedule'
@@ -62,7 +58,7 @@ export function validateReservation(input: ReservationInput): ReservationValidat
   if (input.email?.trim() && !EMAIL_RE.test(input.email.trim())) {
     errors.push('Enter a valid email or leave it blank')
   }
-  if (!input.meal) errors.push('Choose breakfast or dinner')
+  if (!input.meal) errors.push('Choose brunch or dinner')
   else if (!isMealReservable(input.meal)) errors.push(BUFFET_COMING_SOON_MESSAGE)
 
   if (!input.date.trim() || !DATE_RE.test(input.date.trim())) {
@@ -78,10 +74,8 @@ export function validateReservation(input: ReservationInput): ReservationValidat
       )
     } else if (input.date > maxDate) {
       errors.push(`Book up to ${MAX_ADVANCE_DAYS} days in advance`)
-    } else if (input.meal === 'breakfast' && input.date < BREAKFAST_START_DATE) {
-      errors.push(`Breakfast buffet starts ${BREAKFAST_AND_24_HOURS_START_LABEL} — pick another meal or a later date`)
     } else if (input.meal && !isMealServedOn(input.date, input.meal)) {
-      errors.push(`${BUFFET_MEALS[input.meal].label} isn't served that day — opening day starts with ${OPENING_DAY_FIRST_MEAL} at ${formatMinutesLabel(getMealWindowMinutes(OPENING_DAY_FIRST_MEAL).start)}`)
+      errors.push(getMealNotServedMessage(input.date, input.meal))
     }
   }
   if (!input.time.trim()) errors.push('Choose a seating time')

@@ -80,11 +80,15 @@ describe('reservationService validation', () => {
     expect(validateReservation({ ...validInput, date: '2026-10-18', time: '12:30 AM' }).valid).toBe(false)
   })
 
-  it('takes breakfast reservations', () => {
-    const result = validateReservation({ ...validInput, date: '2026-10-21', meal: 'breakfast', time: '8:00 AM' })
-    expect(result.valid).toBe(true)
-    expect(validateReservation({ ...validInput, date: '2026-10-21', meal: 'breakfast', time: '10:00 AM' }).valid).toBe(true)
-    expect(validateReservation({ ...validInput, date: '2026-10-21', meal: 'breakfast', time: '10:15 AM' }).valid).toBe(false)
+  it('takes brunch reservations on Fri, Sat & Sun only, and no breakfast', () => {
+    // 2026-10-23 is a Friday, 2026-10-21 a Wednesday.
+    expect(validateReservation({ ...validInput, date: '2026-10-23', meal: 'brunch', time: '10:00 AM' }).valid).toBe(true)
+    expect(validateReservation({ ...validInput, date: '2026-10-23', meal: 'brunch', time: '2:30 PM' }).valid).toBe(true)
+    expect(validateReservation({ ...validInput, date: '2026-10-23', meal: 'brunch', time: '2:45 PM' }).valid).toBe(false)
+    const weekday = validateReservation({ ...validInput, date: '2026-10-21', meal: 'brunch', time: '11:00 AM' })
+    expect(weekday.valid).toBe(false)
+    expect(weekday.errors[0]).toMatch(/Fri, Sat & Sun only/)
+    expect(validateReservation({ ...validInput, date: '2026-10-21', meal: 'breakfast', time: '8:00 AM' }).valid).toBe(false)
   })
 
   it('requires 2 hours notice for same-day seatings', () => {
