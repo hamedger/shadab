@@ -11,7 +11,7 @@ import {
   isMealServedOn,
   getMealNotServedMessage,
   isMealReservable,
-  BUFFET_COMING_SOON_MESSAGE,
+  MEAL_NOT_OFFERED_MESSAGE,
 } from '../../constants/buffetSchedule'
 
 export interface ReservationInput {
@@ -58,8 +58,8 @@ export function validateReservation(input: ReservationInput): ReservationValidat
   if (input.email?.trim() && !EMAIL_RE.test(input.email.trim())) {
     errors.push('Enter a valid email or leave it blank')
   }
-  if (!input.meal) errors.push('Choose brunch or dinner')
-  else if (!isMealReservable(input.meal)) errors.push(BUFFET_COMING_SOON_MESSAGE)
+  if (!input.meal) errors.push('Choose breakfast, brunch or dinner')
+  else if (!isMealReservable(input.meal)) errors.push(MEAL_NOT_OFFERED_MESSAGE)
 
   if (!input.date.trim() || !DATE_RE.test(input.date.trim())) {
     errors.push('Choose a date')

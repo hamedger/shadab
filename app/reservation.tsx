@@ -386,7 +386,7 @@ export default function ReservationScreen() {
               ) : null}
             </View>
           ) : (
-            <Text style={[styles.helper, { marginBottom: spacing.md }]}>Choose brunch (Fri, Sat & Sun, 10 AM–3 PM) or dinner (reservations 6:30–9 PM, every day) first. Lunch buffet coming soon.</Text>
+            <Text style={[styles.helper, { marginBottom: spacing.md }]}>Choose breakfast (Mon–Thu, reservations 7–10 AM), brunch (Fri, Sat & Sun, 10 AM–3 PM) or dinner (reservations 6:30–9 PM, every day) first.</Text>
           )}
           {selectedTimeTooSmall ? (
             <Text style={styles.inlineError}>{getReservationBlockFullMessage(selectedSeatsLeft ?? 0)}.</Text>

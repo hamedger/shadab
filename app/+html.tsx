@@ -21,11 +21,11 @@ export default function Root({ children }: PropsWithChildren) {
 
         {/* SEO */}
         <title>Shadab — Where Hyderabad Meets Chicago</title>
-        <meta name="description" content="Shadab Restaurant & Grill — brunch buffet Fri–Sun 10 AM–3 PM and dinner buffet 6:30 PM–12 AM daily, open 24 hours. Authentic Hyderabadi, 100% Zabihah Halal. 2311 W Devon Ave, Chicago." />
+        <meta name="description" content="Shadab Restaurant & Grill — breakfast buffet Mon–Thu 7 AM–1 PM, brunch buffet Fri–Sun 10 AM–3 PM, dinner buffet 6:30 PM–12 AM daily, open 24 hours. Authentic Hyderabadi, 100% Zabihah Halal. 2311 W Devon Ave, Chicago." />
 
         {/* Open Graph */}
         <meta property="og:title" content="Shadab — Where Hyderabad Meets Chicago" />
-        <meta property="og:description" content="Shadab Restaurant & Grill — brunch buffet Fri–Sun 10 AM–3 PM and dinner buffet 6:30 PM–12 AM daily, open 24 hours. Authentic Hyderabadi, 100% Zabihah Halal. 2311 W Devon Ave, Chicago." />
+        <meta property="og:description" content="Shadab Restaurant & Grill — breakfast buffet Mon–Thu 7 AM–1 PM, brunch buffet Fri–Sun 10 AM–3 PM, dinner buffet 6:30 PM–12 AM daily, open 24 hours. Authentic Hyderabadi, 100% Zabihah Halal. 2311 W Devon Ave, Chicago." />
         <meta property="og:image" content="https://shadab.io/assets/og-image.jpg" />
         <meta property="og:url" content="https://shadab.io" />
         <meta property="og:type" content="website" />
@@ -33,7 +33,7 @@ export default function Root({ children }: PropsWithChildren) {
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Shadab — Where Hyderabad Meets Chicago" />
-        <meta name="twitter:description" content="Shadab Restaurant & Grill — brunch buffet Fri–Sun 10 AM–3 PM and dinner buffet 6:30 PM–12 AM daily, open 24 hours. Authentic Hyderabadi, 100% Zabihah Halal. 2311 W Devon Ave, Chicago." />
+        <meta name="twitter:description" content="Shadab Restaurant & Grill — breakfast buffet Mon–Thu 7 AM–1 PM, brunch buffet Fri–Sun 10 AM–3 PM, dinner buffet 6:30 PM–12 AM daily, open 24 hours. Authentic Hyderabadi, 100% Zabihah Halal. 2311 W Devon Ave, Chicago." />
         <meta name="twitter:image" content="https://shadab.io/assets/og-image.jpg" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />

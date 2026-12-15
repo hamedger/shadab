@@ -203,10 +203,10 @@ function buildRuleBasedBrief(metrics: MetricsSnapshot): GrowthBrief {
     actions.push({
       id: 'buffet-push',
       title: 'Push Saturday buffet',
-      description: 'Post buffet hours and $24.99 pricing on social by 10 AM to fill lunch seats.',
+      description: 'Post buffet hours and $19.99 brunch pricing on social by 10 AM to fill brunch seats.',
       priority: 'high',
       category: 'buffet',
-      impactHint: 'Early posts drive a large share of Saturday lunch traffic',
+      impactHint: 'Early posts drive a large share of Saturday brunch traffic',
     })
   }
 

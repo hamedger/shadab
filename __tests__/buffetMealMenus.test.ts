@@ -7,9 +7,9 @@ const chicago = (local: string) => new Date(`${local}-05:00`)
 const config = (extra: Partial<BuffetConfig>) => ({ todaysDishes: [], specialNote: '', ...extra }) as unknown as BuffetConfig
 
 describe('per-meal serving switches', () => {
-  it('defaults to on, keeps coming-soon lunch and ended breakfast off', () => {
+  it('defaults to on, keeps the discontinued lunch off', () => {
     expect(isMealSwitchedOn(undefined, 'brunch')).toBe(true)
-    expect(isMealSwitchedOn(undefined, 'breakfast')).toBe(false)
+    expect(isMealSwitchedOn(undefined, 'breakfast')).toBe(true)
     expect(isMealSwitchedOn({ dinner: false }, 'dinner')).toBe(false)
     expect(isMealSwitchedOn({ lunch: true }, 'lunch')).toBe(false)
   })
@@ -18,19 +18,19 @@ describe('per-meal serving switches', () => {
     const status = computeBuffetStatus({ config: config({ mealServing: { dinner: false } }), now: chicago('2026-11-04T19:00:00') })
     expect(status.isOpen).toBe(false)
     expect(status.meals.find((m) => m.meal === 'dinner')?.notServing).toBe(true)
-    // 2026-11-04 is a Wednesday: brunch is next, on Friday.
-    expect(status.nextSessionLabel).toBe('Brunch Fri, Nov 6 at 10:00 AM')
+    // 2026-11-04 is a Wednesday: breakfast is next, on Thursday.
+    expect(status.nextSessionLabel).toBe('Breakfast tomorrow at 7:00 AM')
   })
 
   it('shows uploaded menus only for meals that are serving, in service order', () => {
     const status = computeBuffetStatus({
       config: config({
-        mealServing: { breakfast: false },
-        mealMenus: { dinner: { text: 'Chicken 65' }, breakfast: { text: 'Halwa Puri' }, lunch: { text: 'x' } },
+        mealServing: { brunch: false },
+        mealMenus: { dinner: { text: 'Chicken 65' }, breakfast: { text: 'Halwa Puri' }, brunch: { text: 'y' }, lunch: { text: 'x' } },
       }),
       now: chicago('2026-11-04T19:00:00'),
     })
-    expect(status.mealMenus.map((m) => m.meal)).toEqual(['dinner'])
+    expect(status.mealMenus.map((m) => m.meal)).toEqual(['breakfast', 'dinner'])
   })
 })
 

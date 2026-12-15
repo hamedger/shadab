@@ -37,17 +37,18 @@ export interface BuffetMealConfig {
 /** Fri, Sat, Sun (0=Sun … 6=Sat) — days a meal with `weekend` prices uses them. */
 export const WEEKEND_BUFFET_DAYS = [5, 6, 0]
 
-export const BUFFET_COMING_SOON_MESSAGE = 'Lunch buffet coming soon — reserve brunch or dinner'
+/** Shown when a booking asks for a meal that isn't offered (lunch). */
+export const MEAL_NOT_OFFERED_MESSAGE = "That buffet isn't offered — choose breakfast, brunch or dinner"
 
-/** Brunch 10 AM–3 PM Fri, Sat & Sun; dinner 6:30 PM–12 AM every day; lunch buffet coming soon.
- * The daily breakfast buffet has ended. Reservations: dinner until 9 PM — after that, first come,
- * first served; brunch is bookable until its last seating. */
+/** Breakfast 7 AM–1 PM Mon–Thu; brunch 10 AM–3 PM Fri, Sat & Sun; dinner 6:30 PM–12 AM every day.
+ * There is no lunch buffet. Reservations: breakfast until 10 AM and dinner until 9 PM — after that,
+ * first come, first served; brunch is bookable until its last seating. */
 export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
   breakfast: {
     label: 'Breakfast',
     start: '07:00',
     end: '13:00',
-    discontinued: true,
+    days: { days: [1, 2, 3, 4], label: 'Mon – Thu' },
     reservationsUntil: '10:00',
     regularPriceCents: 1399,
     grandOpeningPriceCents: 1399,
@@ -57,14 +58,14 @@ export const BUFFET_MEALS: Record<BuffetMeal, BuffetMealConfig> = {
     start: '10:00',
     end: '15:00',
     days: { days: [5, 6, 0], label: 'Fri, Sat & Sun' },
-    regularPriceCents: 1699,
-    grandOpeningPriceCents: 1699,
+    regularPriceCents: 1999,
+    grandOpeningPriceCents: 1999,
   },
   lunch: {
     label: 'Lunch',
     start: '14:00',
     end: '17:00',
-    comingSoon: true,
+    discontinued: true,
     regularPriceCents: 2499,
     grandOpeningPriceCents: 1999,
   },
@@ -99,7 +100,7 @@ export function isMealSwitchedOn(
   return !config.comingSoon && !config.discontinued && mealServing?.[meal] !== false
 }
 
-/** Meals guests can book online (brunch and dinner; not the coming-soon lunch or ended breakfast). */
+/** Meals guests can book online (breakfast, brunch and dinner; no lunch buffet). */
 export const RESERVABLE_MEALS: BuffetMeal[] = BUFFET_MEAL_ORDER.filter(
   (meal) => !BUFFET_MEALS[meal].comingSoon && !BUFFET_MEALS[meal].discontinued,
 )
@@ -111,7 +112,7 @@ export function isMealReservable(meal: BuffetMeal): boolean {
 /** Grand opening promo week (YYYY-MM-DD, inclusive, America/Chicago). */
 export const GRAND_OPENING_START = '2026-10-16'
 export const GRAND_OPENING_END = '2026-10-22'
-/** Opening day had no breakfast; with lunch coming soon, dinner is its first bookable meal. */
+/** Opening day started with dinner. */
 export const OPENING_DAY_FIRST_MEAL: BuffetMeal = 'dinner'
 /** Breakfast buffet and 24-hour service begin Wednesday, Oct 21 (YYYY-MM-DD, America/Chicago). */
 export const BREAKFAST_START_DATE = '2026-10-21'
@@ -169,7 +170,7 @@ export function hasGrandOpeningEnded(dateString: string): boolean {
 }
 
 /** False before opening day, for meals before the first one on opening day, for breakfast before it starts,
- * coming-soon and discontinued meals, and on days a meal doesn't run (brunch is Fri–Sun only). */
+ * coming-soon and discontinued meals, and on days a meal doesn't run (breakfast is Mon–Thu, brunch Fri–Sun). */
 export function isMealServedOn(dateString: string, meal: BuffetMeal): boolean {
   if (dateString < GRAND_OPENING_START) return false
   const config = BUFFET_MEALS[meal]

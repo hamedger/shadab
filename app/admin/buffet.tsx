@@ -263,7 +263,7 @@ export default function AdminBuffetScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.mealTitle}>{BUFFET_MEALS[meal].label} Buffet Menu</Text>
                   <Text style={styles.mealHours}>
-                    {comingSoon ? 'Coming soon — hours and price not set yet' : `${formatMealHours(meal)} · every day`}
+                    {comingSoon ? 'Coming soon — hours and price not set yet' : `${formatMealHours(meal)} · ${BUFFET_MEALS[meal].days?.label ?? 'every day'}`}
                   </Text>
                 </View>
                 <View style={styles.servingCol}>

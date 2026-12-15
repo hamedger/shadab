@@ -42,10 +42,11 @@ export function getRefillRangeBounds(range: RefillRange, now: Date = new Date())
 
 /** Meal being served at a moment (handles dinner running past midnight), plus the local hour. */
 export function getRefillMealContext(at: Date): { meal: BuffetMeal | null; hour: number } {
-  const { minutes } = getRestaurantNow(at)
+  const { minutes, dayOfWeek } = getRestaurantNow(at)
   const hour = Math.floor(minutes / 60)
   for (const meal of BUFFET_MEAL_ORDER) {
-    if (BUFFET_MEALS[meal].comingSoon) continue
+    const { comingSoon, discontinued, days } = BUFFET_MEALS[meal]
+    if (comingSoon || discontinued || (days && !days.days.includes(dayOfWeek))) continue
     const { start, end } = getMealWindowMinutes(meal)
     if ((minutes >= start && minutes < end) || (minutes + 1440 >= start && minutes + 1440 < end)) {
       return { meal, hour }

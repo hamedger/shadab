@@ -27,10 +27,10 @@ export function getMealPriceCents(meal: BuffetMeal, dateString: string = todayDa
   return getBuffetMealPriceCents(dateString, meal)
 }
 
-/** Brunch Fri–Sun, dinner every day; lunch buffet coming soon. */
+/** Breakfast Mon–Thu, brunch Fri–Sun, dinner every day. */
 export const BUFFET_HOURS = {
+  breakfast: { start: BUFFET_MEALS.breakfast.start, end: BUFFET_MEALS.breakfast.end },
   brunch: { start: BUFFET_MEALS.brunch.start, end: BUFFET_MEALS.brunch.end },
-  lunch: { start: BUFFET_MEALS.lunch.start, end: BUFFET_MEALS.lunch.end },
   dinner: { start: BUFFET_MEALS.dinner.start, end: BUFFET_MEALS.dinner.end },
 }
 

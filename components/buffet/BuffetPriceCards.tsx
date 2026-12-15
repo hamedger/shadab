@@ -22,7 +22,7 @@ interface BuffetPriceCardsProps {
   currentMeal?: BuffetMeal | null
 }
 
-/** Brunch / lunch / dinner cards with hours, price, and crossed-out regular price during specials. */
+/** Breakfast / brunch / dinner cards with hours, price, and crossed-out regular price during specials. */
 export function BuffetPriceCards({ meals, currentMeal }: BuffetPriceCardsProps) {
   return (
     <View style={styles.row}>

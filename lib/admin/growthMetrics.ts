@@ -194,10 +194,10 @@ export function buildRuleBasedBrief(metrics: GrowthMetricsSnapshot): GrowthBrief
     actions.unshift({
       id: 'buffet-push',
       title: 'Push Saturday buffet',
-      description: 'Post buffet hours and price on Instagram/Facebook by 10 AM to fill lunch seats early.',
+      description: 'Post buffet hours and price on Instagram/Facebook by 10 AM to fill brunch seats early.',
       priority: 'high',
       category: 'buffet',
-      impactHint: 'Early buffet posts drive 20–30% of Saturday lunch traffic',
+      impactHint: 'Early buffet posts drive 20–30% of Saturday brunch traffic',
     })
   }
 

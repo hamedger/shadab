@@ -122,7 +122,7 @@ export interface ComputeBuffetStatusOptions {
   now: Date
 }
 
-/** Brunch 10 AM–3 PM Fri–Sun and dinner 6:30 PM–12 AM daily (unless switched off in Admin → Buffet); lunch coming soon (America/Chicago). */
+/** Breakfast 7 AM–1 PM Mon–Thu, brunch 10 AM–3 PM Fri–Sun and dinner 6:30 PM–12 AM daily, unless switched off in Admin → Buffet (America/Chicago). */
 export function computeBuffetStatus({
   config,
   now,

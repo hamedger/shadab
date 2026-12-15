@@ -80,7 +80,7 @@ describe('reservationService validation', () => {
     expect(validateReservation({ ...validInput, date: '2026-10-18', time: '12:30 AM' }).valid).toBe(false)
   })
 
-  it('takes brunch reservations on Fri, Sat & Sun only, and no breakfast', () => {
+  it('takes brunch reservations on Fri, Sat & Sun only, and breakfast Mon–Thu only', () => {
     // 2026-10-23 is a Friday, 2026-10-21 a Wednesday.
     expect(validateReservation({ ...validInput, date: '2026-10-23', meal: 'brunch', time: '10:00 AM' }).valid).toBe(true)
     expect(validateReservation({ ...validInput, date: '2026-10-23', meal: 'brunch', time: '2:30 PM' }).valid).toBe(true)
@@ -88,7 +88,10 @@ describe('reservationService validation', () => {
     const weekday = validateReservation({ ...validInput, date: '2026-10-21', meal: 'brunch', time: '11:00 AM' })
     expect(weekday.valid).toBe(false)
     expect(weekday.errors[0]).toMatch(/Fri, Sat & Sun only/)
-    expect(validateReservation({ ...validInput, date: '2026-10-21', meal: 'breakfast', time: '8:00 AM' }).valid).toBe(false)
+    expect(validateReservation({ ...validInput, date: '2026-10-21', meal: 'breakfast', time: '8:00 AM' }).valid).toBe(true)
+    const friday = validateReservation({ ...validInput, date: '2026-10-23', meal: 'breakfast', time: '8:00 AM' })
+    expect(friday.valid).toBe(false)
+    expect(friday.errors[0]).toMatch(/Mon – Thu only/)
   })
 
   it('requires 2 hours notice for same-day seatings', () => {
@@ -102,10 +105,10 @@ describe('reservationService validation', () => {
     jest.setSystemTime(new Date('2026-10-05T17:00:00Z'))
   })
 
-  it('does not take lunch reservations (coming soon)', () => {
+  it('does not take lunch reservations', () => {
     const result = validateReservation({ ...validInput, date: '2026-10-18', meal: 'lunch', time: '2:00 PM' })
     expect(result.valid).toBe(false)
-    expect(result.errors[0]).toMatch(/Lunch buffet coming soon/)
+    expect(result.errors[0]).toMatch(/isn't offered/)
   })
 
   it('rejects dates before opening day', () => {
