@@ -119,9 +119,9 @@ export const BREAKFAST_START_DATE = '2026-10-21'
 export const OPEN_24_HOURS_START_DATE = '2026-10-21'
 export const BREAKFAST_AND_24_HOURS_START_LABEL = 'Wed, Oct 21'
 
-/** Kids under 4 eat free; kids 4–10 pay half the adult buffet price. */
+/** Kids under 4 eat free; kids 4–11 pay half the adult buffet price. */
 export const CHILD_FREE_MAX_AGE = 3
-export const CHILD_HALF_PRICE_AGES = { min: 4, max: 10 }
+export const CHILD_HALF_PRICE_AGES = { min: 4, max: 11 }
 
 /** Online deposit at booking: this share of the buffet price (before tax). The rest — remaining
  * buffet plus all tax — is paid at the restaurant. */
@@ -223,7 +223,7 @@ export function getChildBuffetPriceCents(adultPriceCents: number): number {
 
 export interface ReservationGuests {
   adults: number
-  /** Ages 4–10, half price. */
+  /** Ages 4–11, half price. */
   children: number
   /** Under 4, free. */
   infants: number
@@ -240,7 +240,7 @@ export function getReservationPartySize(guests: ReservationGuests): number {
  */
 export const RESTAURANT_TAX_RATE = 0.1075
 
-/** Buffet price for the party before tax: adults full price, kids 4–10 half, under 4 free. */
+/** Buffet price for the party before tax: adults full price, kids 4–11 half, under 4 free. */
 export function getReservationSubtotalCents(
   dateString: string,
   meal: BuffetMeal,

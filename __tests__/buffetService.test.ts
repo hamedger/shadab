@@ -153,7 +153,7 @@ describe('buffetService', () => {
   })
 
   describe('reservation pricing', () => {
-    it('charges adults full price, kids 4–10 half, under 4 free', () => {
+    it('charges adults full price, kids 4–11 half, under 4 free', () => {
       expect(getReservationSubtotalCents('2026-10-16', 'dinner', { adults: 2, children: 1, infants: 1 })).toBe(
         1999 * 2 + 1000,
       )

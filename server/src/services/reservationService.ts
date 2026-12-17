@@ -112,7 +112,7 @@ export async function createPendingReservation(
     throw new Error(`Reservations need at least ${RESERVATION_MIN_NOTICE_LABEL}' notice — pick a later time or date`)
   }
 
-  // Online: a 20% deposit of the buffet price (adults full, kids 4–10 half, under 4 free), before
+  // Online: a 20% deposit of the buffet price (adults full, kids 4–11 half, under 4 free), before
   // tax. The balance — the rest of the buffet plus all tax — is paid at the restaurant.
   const subtotalCents = getReservationSubtotalCents(input.date, meal, guests)
   const taxCents = getReservationTaxCents(subtotalCents)
@@ -181,7 +181,7 @@ export async function createPendingReservation(
   const note = `${mealLabel} buffet · ${input.date} at ${input.time.trim()}`
   const party = [
     `${guests.adults} adult${guests.adults === 1 ? '' : 's'}`,
-    guests.children > 0 ? `${guests.children} child${guests.children === 1 ? '' : 'ren'} (4–10)` : '',
+    guests.children > 0 ? `${guests.children} child${guests.children === 1 ? '' : 'ren'} (4–11)` : '',
     guests.infants > 0 ? `${guests.infants} under 4 (free)` : '',
   ]
     .filter(Boolean)

@@ -70,7 +70,7 @@ export function buildCustomerReservationConfirmationBody(input: CustomerReservat
     input.adults != null
       ? [
           plural(input.adults, 'adult', 'adults'),
-          input.children ? plural(input.children, 'child (4–10)', 'children (4–10)') : '',
+          input.children ? plural(input.children, 'child (4–11)', 'children (4–11)') : '',
           input.infants ? plural(input.infants, 'child under 4', 'children under 4') : '',
         ]
           .filter(Boolean)

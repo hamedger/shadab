@@ -96,7 +96,7 @@ export default function BuffetScreen() {
 
       <View style={styles.noteBlock}>
         <Text style={styles.noteLine}>Children under 4 dine free</Text>
-        <Text style={styles.noteLine}>Children 4–10 receive half price</Text>
+        <Text style={styles.noteLine}>Children 4–11 receive half price</Text>
         <Text style={styles.noteLine}>{LARGE_PARTY_GRATUITY_TEXT}</Text>
       </View>
 
